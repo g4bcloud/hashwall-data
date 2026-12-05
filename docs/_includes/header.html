@@ -1,0 +1,15 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ "/" | relative_url }}">
+      <img class="brand-mark" src="{{ "/assets/images/logo-128.png" | relative_url }}" width="26" height="26" alt="">Hashwall
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="{{ "/" | relative_url }}"{% if page.url == "/" %} class="is-active" aria-current="page"{% endif %}>Home</a>
+      <a href="{{ "/#how-it-works" | relative_url }}">How it works</a>
+      <a href="{{ "/list-format" | relative_url }}"{% if page.url contains "list-format" %} class="is-active" aria-current="page"{% endif %}>Publish a list</a>
+      <a href="{{ "/privacy" | relative_url }}"{% if page.url contains "privacy" %} class="is-active" aria-current="page"{% endif %}>Privacy</a>
+      <a href="{{ "/terms" | relative_url }}"{% if page.url contains "terms" %} class="is-active" aria-current="page"{% endif %}>Terms</a>
+      <a href="https://github.com/g4bcloud/hashwall-data" class="topnav-cta">GitHub &#8599;</a>
+    </nav>
+  </div>
+</header>
