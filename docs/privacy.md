@@ -35,9 +35,9 @@ repository; you tap "Submit new issue" there yourself to finish sending it. This
 stopgap: Hashwall has no server of its own, and a token that could file Issues on your behalf
 cannot safely live inside the app.
 
-**As of today, this only works for this project's maintainers.** GitHub won't let someone
-without write access to the repository finish filing the Issue, so the general public can't
-report a number yet. See the
+**As of today, the report link asks GitHub to apply a label that only project members can set,
+so reports sent from the app aren't counted yet.** Anyone with a GitHub account can still open a
+public issue, but without the label it isn't counted. See the
 [repository README](https://github.com/g4bcloud/hashwall-data#reporting) for why, and the plan
 to fix it.
 

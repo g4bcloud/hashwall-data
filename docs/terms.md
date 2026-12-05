@@ -23,8 +23,9 @@ purchase.
 For the first 30 days after you first install Hashwall, you can follow, update and import lists
 and report spam for free. There is nothing to cancel, and you are never charged automatically.
 
-> _As of today, reporting a number opens a GitHub Issue that only this project's maintainers
-> can actually file; the general public can't yet submit a report this way. See the
+> _As of today, a report sent from the app asks GitHub to apply a label that only project members
+> can set, so those reports aren't counted yet. Anyone with a GitHub account can still open a
+> public issue. See the
 > [repository README](https://github.com/g4bcloud/hashwall-data#reporting)._
 
 After the trial, a **one-time purchase** ("Unlock") keeps these features. It is not a
