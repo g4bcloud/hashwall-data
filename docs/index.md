@@ -73,8 +73,9 @@ home: true
       <p class="section-note">
         <strong>Not open yet:</strong> the app and list pipeline are still in development. Public
         reporting is not enabled, and the community list is empty. The steps below describe the
-        flow being built, not a service you can use today. GitHub currently drops the report label
-        for people outside the project, so their reports don't reach the tally.
+        flow being built, not a service you can use today. Anyone with a GitHub account can open a
+        public issue, but the app's link asks GitHub to apply a label that only project members can
+        set. Reports from the app don't reach the tally yet.
         <a href="https://github.com/g4bcloud/hashwall-data#reporting">Technical details</a>.
       </p>
       <ol class="steps">
@@ -158,8 +159,9 @@ home: true
           <h3>Report without a token on your phone</h3>
           <p>
             When public reporting opens, the app will hand a report to your browser for you to
-            review and submit. It won't hold a GitHub password or token. Today, submitting a report
-            still requires access to the project, so public reports aren't counted.
+            review and submit. It won't hold a GitHub password or token. Today the link asks GitHub
+            to apply a label that only project members can set, so reports from the app aren't
+            counted yet.
           </p>
         </article>
       </div>

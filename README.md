@@ -48,11 +48,13 @@ To suggest a list for the in-app catalog, open an issue or a pull request that e
 ## Reporting
 
 The app opens a pre-filled GitHub Issue (labelled `spam-report`) instead of holding a GitHub
-token itself. **This only works for people with write access to this repository today.** GitHub
-requires permission to add a label before its `labels` URL query parameter takes effect, and
-returns a 404 for the whole request otherwise ([GitHub's docs](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query)).
-Because `ingest.yml` only processes Issues that already carry that label, an outside
-contributor's attempt never reaches it, so this still doesn't accept public submissions. Fixing
+token itself. Anyone with a GitHub account can open a public issue on this repository. The
+pre-filled link, however, asks GitHub to apply the `spam-report` label, and only people with
+permission to label issues can have that applied. GitHub's documentation says a link that
+requests a label you can't apply returns a 404 for the whole request
+([GitHub's docs](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query)).
+We haven't tested that from a non-collaborator account yet. Because `ingest.yml` only processes
+Issues that carry the label, reports from the app don't reach the tally. Fixing
 that needs either a trigger that doesn't depend on a label, or the planned small server that
 files reports on the person's behalf.
 
