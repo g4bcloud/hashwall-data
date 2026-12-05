@@ -1,5 +1,7 @@
 title: Hashwall
-description: Open, auditable call blocking for iPhone
+description: iPhone call blocking with an open, auditable community list
+url: https://g4bcloud.github.io
+baseurl: /hashwall-data
 markdown: kramdown
 
 # Custom layout + CSS (no built-in theme) so every page picks up _layouts/default.html
