@@ -98,6 +98,30 @@ def build_blocklist(numbers: list[str], threshold: int) -> dict:
     }
 
 
+def build_report_counts(by_number: dict[str, set[str]], allowlist: list[str]) -> dict:
+    """All numbers with at least one distinct report, with their report counts.
+
+    The app can let a user choose to block numbers with one or two reports, so this companion to
+    blocklist.json includes every candidate, not just the promoted ones. Allowlist numbers are
+    omitted: they must never be offered for blocking.
+    """
+    allow = {n for n in allowlist if is_valid_e164(n)}
+    entries = [
+        {"number": number, "reports": len(by_number[number])}
+        for number in sorted(by_number)
+        if number not in allow and by_number[number]
+    ]
+    return {
+        "version": 1,
+        "generated_at": datetime.now(timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z"),
+        "count": len(entries),
+        "numbers": entries,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Tally spam reports into the blocklist.")
     parser.add_argument("--root", default=".", help="Project root (contains data/ and reports/).")
@@ -117,26 +141,45 @@ def main(argv: list[str] | None = None) -> int:
     allowlist = load_json(data_dir / "allowlist.json", {"numbers": []}).get("numbers", [])
 
     numbers = tally(reports_dir, allowlist, threshold)
+    by_number = collect_reports(reports_dir)
+    report_counts = build_report_counts(by_number, allowlist)
     new_blocklist = build_blocklist(numbers, threshold)
 
     changed = numbers != current.get("numbers", []) or threshold != current.get("threshold")
 
+    counts_path = data_dir / "report-counts.json"
+    current_counts = load_json(counts_path, {"version": 1, "count": 0, "numbers": []})
+    counts_changed = report_counts["numbers"] != current_counts.get("numbers", [])
+
     if args.check:
-        print(f"{'CHANGED' if changed else 'unchanged'}: {len(numbers)} number(s) at threshold {threshold}")
-        return 1 if changed else 0
+        print(
+            f"{'CHANGED' if changed or counts_changed else 'unchanged'}: "
+            f"{len(numbers)} number(s) at threshold {threshold}; "
+            f"{report_counts['count']} reported number(s)"
+        )
+        return 1 if changed or counts_changed else 0
 
     out_path = data_dir / "blocklist.json"
-    # Leave the file alone when nothing changed. Rewriting it would only refresh `generated_at`,
+    # Leave the files alone when nothing changed. Rewriting them would only refresh `generated_at`,
     # which the scheduled workflow would then commit every hour for no reason.
     if not changed and out_path.exists():
         print(f"unchanged: {len(numbers)} number(s) at threshold {threshold}; file left as is")
+    else:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with out_path.open("w", encoding="utf-8") as f:
+            json.dump(new_blocklist, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        print(f"wrote {len(numbers)} number(s) to {out_path} (threshold {threshold})")
+
+    if not counts_changed and counts_path.exists():
+        print(f"unchanged: {report_counts['count']} reported number(s); file left as is")
         return 0
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with out_path.open("w", encoding="utf-8") as f:
-        json.dump(new_blocklist, f, indent=2, ensure_ascii=False)
+    counts_path.parent.mkdir(parents=True, exist_ok=True)
+    with counts_path.open("w", encoding="utf-8") as f:
+        json.dump(report_counts, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print(f"wrote {len(numbers)} number(s) to {out_path} (threshold {threshold})")
+    print(f"wrote {report_counts['count']} reported number(s) to {counts_path}")
     return 0
 
 

@@ -90,12 +90,13 @@ home: true
         </li>
         <li class="step">
           <span class="step-number">2</span>
-          <h3>The public tally counts reporters</h3>
+          <h3>The public tally counts reporters, you choose the threshold</h3>
           <p>
-            A scheduled script counts <strong>different people</strong> reporting each number.
-            Three reports add it to <code>data/blocklist.json</code>, unless it is on the public
-            allow list. Repeating a report doesn't add weight. Only the number, a one-way hash of
-            the reporter's random install id and the day are stored.
+            A scheduled script counts <strong>different people</strong> reporting each number and
+            publishes the counts. In the app, you choose whether your phone blocks a number after
+            <strong>one, two or three reports</strong>. Three is the default, and the public allow
+            list always wins. Repeating a report from the same person doesn't add weight. Only the
+            number, a one-way hash of the reporter's random install id and the day are stored.
           </p>
         </li>
         <li class="step">
@@ -179,10 +180,12 @@ home: true
           validate and count them sit next to it.
         </p>
         <p>
-          The rules are deliberately simple: three different people reporting a number add it, an
-          allow-list entry always protects it, and one person counts once per number. This is not
-          abuse-proof. Someone could create fake reporter identities. The threshold limits the
-          damage, and the whole process is visible for anyone to challenge.
+          The rules are deliberately simple: three different people reporting a number add it by
+          default, an allow-list entry always protects it, and one person counts once per number.
+          For your own phone, the app lets you choose one or two reports instead; that catches more
+          spam but can block a legitimate number someone reported once. This is not abuse-proof.
+          Someone could create fake reporter identities. The threshold limits the damage, and the
+          whole process is visible for anyone to challenge.
         </p>
         <p>
           <a class="text-link" href="https://github.com/g4bcloud/hashwall-data/blob/main/data/blocklist.json">See the list file (empty today) &#8599;</a><br>
