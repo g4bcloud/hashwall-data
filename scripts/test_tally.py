@@ -137,6 +137,40 @@ def test_main_creates_the_blocklist_when_missing(tmp_path):
     assert _blocklist(tmp_path)["numbers"] == []
 
 
+def test_report_counts_include_one_and_two_report_numbers(tmp_path):
+    r = tmp_path / "reports"
+    _write(r / "a.json", _report("+33123456789", "u1"))
+    _write(r / "b.json", _report("+33987654321", "u1"))
+    _write(r / "c.json", _report("+33987654321", "u2"))
+    _write(r / "d.json", _report("+33987654321", "u3"))
+    by_number = tally.collect_reports(r)
+    counts = tally.build_report_counts(by_number, allowlist=[])
+    assert counts["numbers"] == [
+        {"number": "+33123456789", "reports": 1},
+        {"number": "+33987654321", "reports": 3},
+    ]
+    assert counts["count"] == 2
+
+
+def test_report_counts_omit_the_allowlist(tmp_path):
+    r = tmp_path / "reports"
+    _write(r / "a.json", _report("+33123456789", "u1"))
+    by_number = tally.collect_reports(r)
+    assert tally.build_report_counts(by_number, allowlist=["+33123456789"])["numbers"] == []
+
+
+def test_main_writes_report_counts_without_touching_the_blocklist(tmp_path):
+    _write(tmp_path / "data" / "blocklist.json",
+           {"version": 1, "generated_at": "1970-01-01T00:00:00Z", "threshold": 3,
+            "count": 0, "numbers": []})
+    _write(tmp_path / "reports" / "a.json", _report("+33123456789", "u1"))
+    blocklist_before = (tmp_path / "data" / "blocklist.json").read_bytes()
+    assert tally.main(["--root", str(tmp_path)]) == 0
+    counts = json.loads((tmp_path / "data" / "report-counts.json").read_text(encoding="utf-8"))
+    assert counts["numbers"] == [{"number": "+33123456789", "reports": 1}]
+    assert (tmp_path / "data" / "blocklist.json").read_bytes() == blocklist_before
+
+
 # ---------------------------------------------------------------------------
 # Stdlib fallback: run `python3 scripts/test_tally.py` with no pytest installed.
 # pytest, if present, ignores everything below and uses its own tmp_path fixture.

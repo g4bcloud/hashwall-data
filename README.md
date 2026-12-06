@@ -16,7 +16,9 @@ doesn't yet.
 
 | Path | What it is |
 |---|---|
-| `data/blocklist.json` | The community list the app downloads (built by the tally workflow) |
+| `data/blocklist.json` | The default community list (numbers with at least 3 distinct reports) |
+| `data/report-counts.json` | Every reported number and its distinct-reporter count, so the app can offer a 1- or 2-report threshold |
+| `data/allowlist.json` | Numbers that must never be blocked, regardless of reports |
 | `data/allowlist.json` | Numbers that are never added, however many reports they get |
 | `data/catalog.json` | The "recommended lists" shown in the app |
 | `data/lists/` | Lists maintained here |
@@ -30,7 +32,9 @@ doesn't yet.
 1. A report arrives (see *Reporting*) and is validated by `scripts/ingest_report.py`.
 2. `scripts/tally.py` counts **distinct reporters** per number. At **3 distinct reporters** the
    number is added to `data/blocklist.json`, unless it is in `data/allowlist.json`.
-3. The app downloads `data/blocklist.json` through the jsDelivr CDN.
+   It also writes `data/report-counts.json`, which includes every reported number and its count.
+   The app's default threshold is 3 reports, and a user can lower it to 1 or 2 in Settings.
+3. The app downloads `data/blocklist.json` and `data/report-counts.json` through jsDelivr.
 
 A reporter counts once per number, however many times they report it. Numbers on the allow list
 are never added. This is not abuse-proof: someone can fake reporter ids. The threshold and the
@@ -72,7 +76,7 @@ protected, open an issue; allow-list entries are never added to the community li
 ```bash
 python3 scripts/test_tally.py     # list promotion rules
 python3 scripts/test_ingest.py    # report intake and privacy rules
-python3 scripts/tally.py --root . --check   # would the blocklist change?
+python3 scripts/tally.py --root . --check   # would the published list data change?
 ```
 
 Only the Python standard library is used, so the scripts run on a bare GitHub Actions runner.
