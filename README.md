@@ -42,7 +42,7 @@ allow list limit the damage, and the whole process is visible here.
 
 ## Publish your own list
 
-Anyone can publish a list for Hashwall users to follow: a text or JSON file at an `https://`
+Anyone can publish a list for Hashwall users to follow: a text, JSON or CSV file at an `https://`
 address. See [docs/list-format.md](docs/list-format.md). Lists can only block numbers, and a
 user's own Allow list always overrides them.
 

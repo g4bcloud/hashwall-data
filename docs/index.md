@@ -237,7 +237,7 @@ home: true
         <article class="list-card">
           <h3>Publish a list</h3>
           <p>
-            A list is a text or JSON file at a stable public web address. Use <code>+</code>
+            A list is a text, JSON or CSV file at a stable public web address. Use <code>+</code>
             entries, one per line, and <code>#</code> for a wildcard digit. Keep the address
             stable and explain how to report mistakes.
           </p>

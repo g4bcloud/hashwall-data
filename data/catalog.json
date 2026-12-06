@@ -88,6 +88,17 @@
       "approxNumbers": 200000,
       "thirdParty": true,
       "caution": "The maintainer says it includes some legitimate telecom and delivery companies, and blocks some ranges resold for spam."
+    },
+    {
+      "id": "it-blocklist-telefonica",
+      "name": "Italy: community spam numbers",
+      "description": "Italian numbers reported for spam, aggressive telemarketing and phone scams. Source: github.com/thesqual87/blocklist-telefonica-italia (CC BY-SA 4.0).",
+      "region": "IT",
+      "url": "https://raw.githubusercontent.com/thesqual87/blocklist-telefonica-italia/main/data/blocklist.csv",
+      "maintainer": "thesqual87 (Kallm community)",
+      "approxNumbers": 3,
+      "thirdParty": true,
+      "caution": "New and small. The maintainer removes proven false positives."
     }
   ]
 }

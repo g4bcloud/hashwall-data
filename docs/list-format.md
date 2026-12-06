@@ -41,6 +41,17 @@ Anything else is ignored.
 
 Hashwall's own `blocklist.json` is a valid list in this format.
 
+## CSV format
+
+CSV needs a header row with a column named `numero` or `number`. Other columns are ignored, and
+standard quoted fields work, so notes can contain commas.
+
+```csv
+numero,categoria,segnalazioni,note
++390212345678,truffa,3,"Finta comunicazione, con virgola"
++393356362848,pubblicita,1,"Promozioni"
+```
+
 ## Begone files
 
 Hashwall also reads the property-list (`.xml`/`.plist`) files used by the Begone app, so existing
