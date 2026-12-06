@@ -86,4 +86,4 @@ Only the Python standard library is used, so the scripts run on a bare GitHub Ac
 - Lists and other data (`data/`, `reports/`): [CC0 1.0](LICENSE-DATA), public domain dedication.
 - Scripts, workflows and documentation: [MIT](LICENSE).
 
-The legal pages in `docs/` are drafts and are not legal advice.
+The legal pages in `docs/` are maintained in this repository. Update them when the app's data practices change.

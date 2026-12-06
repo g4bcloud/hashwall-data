@@ -4,10 +4,6 @@ title: Privacy Policy
 
 # Privacy Policy
 
-> **Not reviewed by a lawyer.** This page describes what Hashwall does today. It is not legal
-> advice. The project's controller identity, legal basis and retention rules still need review
-> before the app is published.
-
 _Last updated: 2026-12-06_
 
 ## The short version

@@ -4,9 +4,6 @@ title: Terms of Use
 
 # Terms of Use
 
-> **Not reviewed by a lawyer.** This page describes the terms the app is designed around. It is
-> not legal advice.
-
 _Last updated: 2026-12-06_
 
 ## Agreement
