@@ -1,15 +1,19 @@
 name: Ingest spam report
 
-# The iOS app submits a spam report by opening a GitHub Issue with the
-# "spam-report" label and a JSON body:
-#   {"number": "+33123456789", "reporter": "<anon-uuid>", "ts": "<iso8601>"}
-# This workflow validates it, writes reports/<number>-<hash>.json, closes the issue, and lets
-# the tally workflow (triggered by the reports/ push) promote it once the threshold is reached.
-# The repository is public, so only a one-way hash of the reporter id and the day are stored.
-# NOTE: this Issue path is a stopgap for testing. The Issue itself still holds the raw id.
+# The iOS app submits a spam report by opening a GitHub Issue titled "Spam report: <number>"
+# with a JSON body:
+#   {"number": "+33123456789", "reporter": "<hashed install id>", "ts": "<iso8601>"}
+# Anyone with a GitHub account can open an issue here, but GitHub drops a pre-filled label for
+# people who can't set labels, so the title prefix is what marks a report. The label still works.
+#
+# This workflow validates the body, writes reports/<number>-<hash>.json, re-runs the tally so
+# data/blocklist.json and data/report-counts.json are current, commits everything in one push
+# and closes the issue. The tally runs here because pushes made with the workflow token don't
+# trigger other workflows. The repository is public, so only a one-way hash of the reporter id
+# and the day are stored. An invalid body fails the run and leaves the issue open for review.
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened, reopened, labeled]
 
 permissions:
   contents: write
@@ -21,7 +25,11 @@ concurrency:
 
 jobs:
   ingest:
-    if: contains(github.event.issue.labels.*.name, 'spam-report')
+    if: >-
+      github.event.issue.state == 'open' && (
+        startsWith(github.event.issue.title, 'Spam report:') ||
+        contains(github.event.issue.labels.*.name, 'spam-report')
+      )
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,17 +43,39 @@ jobs:
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: python3 scripts/ingest_report.py
 
-      - name: Commit report
+      - name: Commit report and updated list data
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
-          if git diff --quiet -- reports/; then
-            echo "No new report file."
+          if [ -z "$(git status --porcelain -- reports/)" ]; then
+            echo "No new report file (this reporter already reported this number)."
             exit 0
           fi
+          # Keep the new report outside the checkout, so each attempt can start from the latest
+          # main. Other reports may land at the same time; report files never collide, and the
+          # tally is simply re-run on top of them.
+          mkdir -p "$RUNNER_TEMP/new-reports"
+          git ls-files --others --modified -- reports/ | while read -r f; do
+            cp "$f" "$RUNNER_TEMP/new-reports/"
+          done
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/
-          git commit -m "report: new submission via issue #${{ github.event.issue.number }} [skip ci]"
-          git push
+          for attempt in 1 2 3 4 5; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            cp "$RUNNER_TEMP/new-reports/"* reports/
+            python3 scripts/tally.py --root .
+            git add reports/ data/blocklist.json data/report-counts.json
+            git commit --quiet -m "report: new submission via issue #${ISSUE_NUMBER} [skip ci]"
+            if git push --quiet origin HEAD:main; then
+              echo "Pushed on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push rejected (main moved). Retrying."
+            sleep $((attempt * 3))
+          done
+          echo "Could not push after 5 attempts." >&2
+          exit 1
 
       - name: Close the issue
         uses: actions/github-script@v7
