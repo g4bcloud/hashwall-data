@@ -96,7 +96,8 @@ home: true
             publishes the counts. In the app, you choose whether your phone blocks a number after
             <strong>one, two or three reports</strong>. Three is the default, and the public allow
             list always wins. Repeating a report from the same person doesn't add weight. Only the
-            number, a one-way hash of the reporter's random install id and the day are stored.
+            number, a one-way hash of the reporter's random install id, the day and the chosen reason are
+            stored.
           </p>
         </li>
         <li class="step">

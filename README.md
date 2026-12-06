@@ -65,8 +65,9 @@ files reports on the person's behalf.
 ## Privacy
 
 This repository is public, so reports are stored in a reduced form: the reported number, a
-**one-way hash** of the reporter's random install id (never the id itself), and the **day** of the
-report, not the time. See [docs/privacy.md](docs/privacy.md).
+**one-way hash** of the reporter's random install id (never the id itself), the **day** of the
+report, not the time, and an optional reason chosen from a fixed list (spam, phishing,
+telemarketing or other). Free text is never stored. See [docs/privacy.md](docs/privacy.md).
 
 Do not report numbers that belong to people you know. To ask for a number to be removed or
 protected, open an issue; allow-list entries are never added to the community list.

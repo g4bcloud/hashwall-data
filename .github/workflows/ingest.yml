@@ -2,7 +2,9 @@ name: Ingest spam report
 
 # The iOS app submits a spam report by opening a GitHub Issue titled "Spam report: <number>"
 # with a JSON body:
-#   {"number": "+33123456789", "reporter": "<hashed install id>", "ts": "<iso8601>"}
+#   {"number": "+33123456789", "reporter": "<hashed install id>", "ts": "<iso8601>",
+#    "reason": "spam|phishing|telemarketing|other"}
+# `reason` is optional and limited to that fixed list; anything else is dropped.
 # Anyone with a GitHub account can open an issue here, but GitHub drops a pre-filled label for
 # people who can't set labels, so the title prefix is what marks a report. The label still works.
 #

@@ -91,6 +91,21 @@ def test_missing_timestamp_falls_back_to_today():
         assert len(day) == 10 and day[4] == "-" and day[7] == "-"
 
 
+def test_reason_is_optional_and_limited_to_known_values():
+    with tempfile.TemporaryDirectory() as d:
+        _run(json.dumps({"number": "+33123456789", "reporter": RAW_ID, "reason": "Phishing"}), d)
+        assert _stored(d)[0]["reason"] == "phishing"
+    with tempfile.TemporaryDirectory() as d:
+        _run(json.dumps({"number": "+33123456789", "reporter": RAW_ID}), d)
+        assert "reason" not in _stored(d)[0]
+    with tempfile.TemporaryDirectory() as d:
+        body = json.dumps({"number": "+33123456789", "reporter": RAW_ID, "reason": "free text"})
+        assert _run(body, d)[0] == 0
+        assert "reason" not in _stored(d)[0]
+        # an unknown reason still counts as a report, it is not rejected
+        assert tally.tally(Path(d) / "reports", allowlist=[], threshold=1) == ["+33123456789"]
+
+
 if __name__ == "__main__":
     import inspect
     import traceback

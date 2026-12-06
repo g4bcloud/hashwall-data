@@ -3,7 +3,10 @@
 ingest_report.py: turn a 'spam-report' GitHub Issue body into a reports/ file.
 
 Reads the issue body from the ISSUE_BODY env var (set by the workflow). The body
-must be JSON: {"number": "+E164", "reporter": "<uuid>", "ts": "<iso8601>"}.
+must be JSON: {"number": "+E164", "reporter": "<uuid>", "ts": "<iso8601>",
+"reason": "spam|phishing|telemarketing|other"}. `reason` is optional. Only the
+fixed values in REASONS are stored; anything else is dropped, so a public issue can't put
+arbitrary text into reports/.
 
 Privacy: this repository is PUBLIC, so what is written to reports/ is deliberately minimal.
   - the raw install id is never stored; only a one-way hash of it (enough to count
@@ -33,6 +36,7 @@ import tally  # noqa: E402
 
 SAFE = re.compile(r"[^A-Za-z0-9_.+-]")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}")
+REASONS = frozenset({"spam", "phishing", "telemarketing", "other"})
 
 
 def sanitize(part: str) -> str:
@@ -81,8 +85,12 @@ def main() -> int:
     reports_dir = Path("reports")
     reports_dir.mkdir(parents=True, exist_ok=True)
     out = reports_dir / f"{sanitize(number)}-{hashed}.json"
+    record = {"number": number, "reporter": hashed, "day": day}
+    reason = str(data.get("reason", "")).strip().lower()
+    if reason in REASONS:
+        record["reason"] = reason
     out.write_text(
-        json.dumps({"number": number, "reporter": hashed, "day": day}, ensure_ascii=False) + "\n",
+        json.dumps(record, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     print(f"stored {out}")

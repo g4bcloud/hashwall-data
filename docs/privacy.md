@@ -50,8 +50,8 @@ The Issue is public and is linked to the GitHub account you file it with. Hashwa
 anonymous to GitHub. It also stays public if the automation closes it.
 
 A GitHub Action validates the report and writes a reduced record to this public repository:
-the number, a one-way hash and the **day**, not the time. The original Issue can still contain the
-full timestamp. Public report data also includes `report-counts.json`, so a number may appear
+the number, a one-way hash, the **day**, not the time, and the selected reason from a fixed list
+(spam, phishing, telemarketing or other). Free text is never stored. Public report data also includes `report-counts.json`, so a number may appear
 publicly with one or more distinct reports even before it reaches the default blocking
 threshold. By default, three distinct reports add a number to the community blocklist. The app
 lets you lower that threshold to one or two for your own phone.
