@@ -1,5 +1,7 @@
 ---
 title: Privacy Policy
+key: privacy
+slug: privacy
 ---
 
 # Privacy Policy

@@ -1,15 +1,24 @@
+{% assign lang = page.lang | default: "en" %}
+{% assign t = site.data.i18n[lang] %}
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="{{ "/" | relative_url }}">
+    <a class="brand" href="{{ t.base | append: "/" | relative_url }}">
       <img class="brand-mark" src="{{ "/assets/images/logo-128.png" | relative_url }}" width="26" height="26" alt="">Hashwall
     </a>
-    <nav class="topnav" aria-label="Site">
-      <a href="{{ "/" | relative_url }}"{% if page.url == "/" %} class="is-active" aria-current="page"{% endif %}>Home</a>
-      <a href="{{ "/#how-it-works" | relative_url }}">How it works</a>
-      <a href="{{ "/list-format" | relative_url }}"{% if page.url contains "list-format" %} class="is-active" aria-current="page"{% endif %}>Publish a list</a>
-      <a href="{{ "/privacy" | relative_url }}"{% if page.url contains "privacy" %} class="is-active" aria-current="page"{% endif %}>Privacy</a>
-      <a href="{{ "/terms" | relative_url }}"{% if page.url contains "terms" %} class="is-active" aria-current="page"{% endif %}>Terms</a>
-      <a href="https://github.com/g4bcloud/hashwall-data" class="topnav-cta">GitHub &#8599;</a>
+    <nav class="topnav" aria-label="{{ t.nav_label }}">
+      <a href="{{ t.base | append: "/" | relative_url }}"{% if page.key == "home" %} class="is-active" aria-current="page"{% endif %}>{{ t.nav.home }}</a>
+      <a href="{{ t.base | append: "/#how-it-works" | relative_url }}">{{ t.nav.how }}</a>
+      <a href="{{ t.base | append: "/list-format" | relative_url }}"{% if page.key == "list-format" %} class="is-active" aria-current="page"{% endif %}>{{ t.nav.publish }}</a>
+      <a href="{{ t.base | append: "/privacy" | relative_url }}"{% if page.key == "privacy" %} class="is-active" aria-current="page"{% endif %}>{{ t.nav.privacy }}</a>
+      <a href="{{ t.base | append: "/terms" | relative_url }}"{% if page.key == "terms" %} class="is-active" aria-current="page"{% endif %}>{{ t.nav.terms }}</a>
+      <a href="https://github.com/g4bcloud/hashwall-data" class="topnav-cta">{{ t.nav.github }}</a>
+      <div class="langswitch" role="group" aria-label="{{ t.lang_label }}">
+        {% assign langs = "en,fr,it" | split: "," %}
+        {% for code in langs %}
+          {% assign target = site.data.i18n[code] %}
+          <a class="lang-btn{% if code == lang %} is-active{% endif %}" href="{{ target.base | append: "/" | append: page.slug | relative_url }}" lang="{{ code }}" hreflang="{{ code }}" data-lang-choice="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>{{ target.name }}</a>
+        {% endfor %}
+      </div>
     </nav>
   </div>
 </header>

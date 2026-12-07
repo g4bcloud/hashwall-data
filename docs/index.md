@@ -1,6 +1,8 @@
 ---
 title: Hashwall
 home: true
+key: home
+slug: ""
 ---
 
 <section class="hero">
