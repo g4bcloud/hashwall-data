@@ -1,5 +1,7 @@
 ---
 title: List format
+key: list-format
+slug: list-format
 ---
 
 # Publishing a Hashwall list

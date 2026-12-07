@@ -1,6 +1,8 @@
 ---
 title: Hashwall
 home: true
+key: home
+slug: ""
 ---
 
 <section class="hero">
@@ -130,7 +132,7 @@ home: true
         <article class="feature">
           <h3>Follow any public list</h3>
           <p>
-            Paste a public web address. Plain text, JSON and list files from the Begone
+            Paste a public web address. Plain text, JSON, CSV and list files from the Begone
             call-blocking app all work. Following a list never gives it control over your Allow
             list.
           </p>
@@ -160,10 +162,9 @@ home: true
         <article class="feature">
           <h3>Report without a token on your phone</h3>
           <p>
-            When public reporting opens, the app will hand a report to your browser for you to
-            review and submit. It won't hold a GitHub password or token. Today the link asks GitHub
-            to apply a label that only project members can set, so reports from the app aren't
-            counted yet.
+            The app hands a report to your browser for you to review and submit. It won't hold a
+            GitHub password or token. Reports are public GitHub Issues, so you need a GitHub
+            account, and they aren't anonymous there.
           </p>
         </article>
       </div>
@@ -219,7 +220,7 @@ home: true
       <p class="section-kicker">Lists for your country</p>
       <h2>Follow a list, or publish your own</h2>
       <p class="section-lead">
-        The in-app catalog points to lists for France, Switzerland and Spain, including
+        The in-app catalog points to lists for France, Switzerland, Spain and Italy, including
         telemarketing ranges and third-party lists from the Begone call-blocking app. Each entry
         names its maintainer and warns when a list can block legitimate callers. Hashwall doesn't
         vouch for third-party lists; read the caution before following one. Your own lists work

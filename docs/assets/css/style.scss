@@ -121,6 +121,31 @@ summary:focus-visible {
   background: #0a84ec;
 }
 
+.langswitch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-control);
+}
+
+.topnav .lang-btn {
+  color: var(--color-topbar-text);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.topnav .lang-btn:hover {
+  color: #ffffff;
+}
+
+.topnav .lang-btn.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
 /* Homepage hero */
 .hero {
   position: relative;

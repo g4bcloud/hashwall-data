@@ -1,0 +1,83 @@
+en:
+  base: ""
+  name: English
+  locale: en_US
+  description: iPhone call blocking with an open, auditable community list
+  tagline: iPhone call blocking with an open list
+  lang_label: Choose language
+  nav_label: Site
+  nav:
+    home: Home
+    how: How it works
+    publish: Publish a list
+    privacy: Privacy
+    terms: Terms
+    github: GitHub &#8599;
+  footer:
+    brand: "Hashwall · open list, closed-source app"
+    privacy: Privacy
+    terms: Terms
+    list_format: List format
+    source: Source &amp; data
+    report: Report a problem
+    meta: |
+      Maintained by <a href="https://github.com/g4bcloud">g4bcloud</a>.
+      Lists and data are public domain (<a href="https://github.com/g4bcloud/hashwall-data/blob/main/LICENSE-DATA">CC0</a>);
+      scripts and docs use the <a href="https://github.com/g4bcloud/hashwall-data/blob/main/LICENSE">MIT licence</a>.
+      Hosted on GitHub Pages.
+
+fr:
+  base: "/fr"
+  name: Français
+  locale: fr_FR
+  description: Blocage d'appels sur iPhone avec une liste communautaire ouverte et vérifiable
+  tagline: Blocage d'appels sur iPhone avec une liste ouverte
+  lang_label: Choisir la langue
+  nav_label: Site
+  nav:
+    home: Accueil
+    how: Comment ça marche
+    publish: Publier une liste
+    privacy: Confidentialité
+    terms: Conditions
+    github: GitHub &#8599;
+  footer:
+    brand: "Hashwall · liste ouverte, application fermée"
+    privacy: Confidentialité
+    terms: Conditions
+    list_format: Format des listes
+    source: Sources &amp; données
+    report: Signaler un problème
+    meta: |
+      Maintenu par <a href="https://github.com/g4bcloud">g4bcloud</a>.
+      Les listes et les données relèvent du domaine public (<a href="https://github.com/g4bcloud/hashwall-data/blob/main/LICENSE-DATA">CC0</a>) ;
+      les scripts et la documentation utilisent la <a href="https://github.com/g4bcloud/hashwall-data/blob/main/LICENSE">licence MIT</a>.
+      Hébergé sur GitHub Pages.
+
+it:
+  base: "/it"
+  name: Italiano
+  locale: it_IT
+  description: Blocco delle chiamate su iPhone con una lista comunitaria aperta e verificabile
+  tagline: Blocco delle chiamate su iPhone con una lista aperta
+  lang_label: Scegli la lingua
+  nav_label: Sito
+  nav:
+    home: Home
+    how: Come funziona
+    publish: Pubblica una lista
+    privacy: Privacy
+    terms: Termini
+    github: GitHub &#8599;
+  footer:
+    brand: "Hashwall · lista aperta, app closed source"
+    privacy: Privacy
+    terms: Termini
+    list_format: Formato delle liste
+    source: Codice &amp; dati
+    report: Segnala un problema
+    meta: |
+      Mantenuto da <a href="https://github.com/g4bcloud">g4bcloud</a>.
+      Liste e dati sono di pubblico dominio (<a href="https://github.com/g4bcloud/hashwall-data/blob/main/LICENSE-DATA">CC0</a>);
+      script e documentazione usano la <a href="https://github.com/g4bcloud/hashwall-data/blob/main/LICENSE">licenza MIT</a>.
+      Ospitato su GitHub Pages.

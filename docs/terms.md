@@ -1,5 +1,7 @@
 ---
 title: Terms of Use
+key: terms
+slug: terms
 ---
 
 # Terms of Use
