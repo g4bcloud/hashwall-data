@@ -1,8 +1,12 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T13:50:33Z",
-  "count": 1,
+  "generated_at": "2026-12-07T16:28:27Z",
+  "count": 2,
   "numbers": [
+    {
+      "number": "+33162069500",
+      "reports": 1
+    },
     {
       "number": "+33189617390",
       "reports": 1
