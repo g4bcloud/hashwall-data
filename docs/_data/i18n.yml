@@ -1,6 +1,6 @@
 en:
   base: ""
-  name: English
+  name: EN
   locale: en_US
   description: iPhone call blocking with an open, auditable community list
   tagline: iPhone call blocking with an open list
@@ -28,7 +28,7 @@ en:
 
 fr:
   base: "/fr"
-  name: Français
+  name: FR
   locale: fr_FR
   description: Blocage d'appels sur iPhone avec une liste communautaire ouverte et vérifiable
   tagline: Blocage d'appels sur iPhone avec une liste ouverte
@@ -56,7 +56,7 @@ fr:
 
 it:
   base: "/it"
-  name: Italiano
+  name: ITA
   locale: it_IT
   description: Blocco delle chiamate su iPhone con una lista comunitaria aperta e verificabile
   tagline: Blocco delle chiamate su iPhone con una lista aperta
