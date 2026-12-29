@@ -99,6 +99,17 @@
       "approxNumbers": 3,
       "thirdParty": true,
       "caution": "New and small. The maintainer removes proven false positives."
+    },
+    {
+      "id": "us-fcc-unwanted-calls",
+      "name": "United States: FCC unwanted calls",
+      "description": "US numbers with at least 3 complaint records in the FCC's Unwanted Calls dataset over the last 12 months.",
+      "region": "US",
+      "url": "https://cdn.jsdelivr.net/gh/g4bcloud/hashwall-data@main/data/lists/us-fcc-unwanted-calls.txt",
+      "maintainer": "Hashwall (FCC data)",
+      "approxNumbers": 848,
+      "thirdParty": false,
+      "caution": "FCC complaints are unverified and caller ID can be spoofed. Numbers drop off when they fall below 3 complaints in the rolling 12 months."
     }
   ]
 }
