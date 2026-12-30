@@ -8,9 +8,8 @@ anyone can check how a number got there.
 
 ## Status
 
-Early development, not yet on the App Store. The community list is currently empty: it only
-fills once the reporting path below actually accepts reports from the general public, which it
-doesn't yet.
+Hashwall is [free on the App Store](https://apps.apple.com/app/hashwall/id6843665457), with an optional one-time Hashwall Plus purchase.
+Reporting from the app is live, and the community list is still small.
 
 ## What's here
 
@@ -62,16 +61,11 @@ The FCC data is [Public Domain U.S. Government](https://www.usa.gov/government-w
 
 ## Reporting
 
-The app opens a pre-filled GitHub Issue (labelled `spam-report`) instead of holding a GitHub
-token itself. Anyone with a GitHub account can open a public issue on this repository. The
-pre-filled link, however, asks GitHub to apply the `spam-report` label, and only people with
-permission to label issues can have that applied. GitHub's documentation says a link that
-requests a label you can't apply returns a 404 for the whole request
-([GitHub's docs](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query)).
-We haven't tested that from a non-collaborator account yet. Because `ingest.yml` only processes
-Issues that carry the label, reports from the app don't reach the tally. Fixing
-that needs either a trigger that doesn't depend on a label, or the planned small server that
-files reports on the person's behalf.
+The app opens a pre-filled GitHub Issue titled `Spam report: <number>` instead of holding a
+GitHub token itself. Anyone with a GitHub account can open a public issue on this repository.
+`ingest.yml` processes issues by that title prefix, so reports don't depend on the
+`spam-report` label, which only people with permission to label issues can apply. A small
+server that files reports on the person's behalf, so no GitHub account is needed, is planned.
 
 ## Privacy
 

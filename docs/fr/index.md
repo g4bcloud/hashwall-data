@@ -17,10 +17,11 @@ slug: ""
       les règles et l'historique sont publics. Aucun blocage n'est décidé en coulisses.
     </p>
     <div class="hero-actions">
-      <a class="button button-primary" href="#how-it-works">Voir comment ça marche</a>
+      <a class="button button-primary" href="https://apps.apple.com/app/hashwall/id6843665457">Télécharger sur l'App Store &#8599;</a>
+      <a class="button button-ghost" href="#how-it-works">Voir comment ça marche</a>
       <a class="button button-ghost" href="https://github.com/g4bcloud/hashwall-data">Parcourir les données ouvertes &#8599;</a>
     </div>
-    <p class="hero-note">En développement, pas encore sur l'App Store · prix prévu : 1,99 € une seule fois</p>
+    <p class="hero-note">Gratuit sur l'App Store · Hashwall Plus en option, 1,99 € une seule fois</p>
   </div>
 </section>
 
@@ -40,7 +41,7 @@ slug: ""
     </div>
     <div class="fact">
       <strong>Sans abonnement</strong>
-      <span>Prix prévu : 1,99 € une seule fois, après un essai gratuit de 30 jours.</span>
+      <span>Téléchargement gratuit. Hashwall Plus coûte 1,99 € une seule fois, après un essai de 30 jours.</span>
     </div>
   </div>
 </section>
@@ -73,16 +74,12 @@ slug: ""
 
   <section class="section section-tinted" id="how-it-works">
     <div class="section-inner">
-      <p class="section-kicker">Le fonctionnement prévu</p>
+      <p class="section-kicker">Le fonctionnement</p>
       <h2>D'un appel indésirable à un numéro bloqué</h2>
       <p class="section-note">
-        <strong>Pas encore ouvert :</strong> l'application et le circuit des listes sont encore en
-        développement. Le signalement public n'est pas activé, et la liste communautaire est vide.
-        Les étapes ci-dessous décrivent le fonctionnement en cours de construction, pas un service
-        utilisable aujourd'hui. Toute personne disposant d'un compte GitHub peut ouvrir un ticket
-        public, mais le lien de l'application demande à GitHub d'appliquer un libellé que seuls les
-        membres du projet peuvent poser. Les signalements venant de l'application n'alimentent pas
-        encore le comptage.
+        <strong>Tout juste lancé :</strong> le signalement fonctionne, et la liste communautaire est
+        encore petite. Chaque signalement depuis l'application ouvre un ticket GitHub public : il faut
+        donc un compte GitHub pour l'envoyer.
         <a href="https://github.com/g4bcloud/hashwall-data#reporting">Détails techniques</a>.
       </p>
       <ol class="steps">
@@ -260,22 +257,23 @@ slug: ""
     <div class="section-inner pricing">
       <div>
         <p class="section-kicker">Prix</p>
-        <h2>Payez une fois. Sans abonnement.</h2>
+        <h2>Téléchargement gratuit. Sans abonnement.</h2>
         <p>
-          Au lancement, Hashwall coûtera <strong>1,99 € une seule fois</strong> sur l'App Store. Chaque nouvelle
-          installation bénéficie d'abord d'un essai gratuit de 30 jours de l'application complète. Bloquer vos propres
-          numéros et plages reste gratuit, avec ou sans achat.
+          Hashwall est <a href="https://apps.apple.com/app/hashwall/id6843665457">gratuit sur l'App Store</a>. Chaque nouvelle installation bénéficie d'un
+          essai gratuit de 30 jours de l'application complète. Ensuite, <strong>Hashwall Plus</strong> est un achat
+          unique facultatif de <strong>1,99 €</strong>. Bloquer vos propres numéros et plages reste gratuit, avec ou
+          sans achat.
         </p>
         <p>
-          L'essai et le déblocage couvrent le suivi, la mise à jour et l'importation de listes, ainsi que le signalement
-          de spam. Quand l'essai se termine sans déblocage, les listes suivies restent visibles et continuent de bloquer
+          L'essai et Hashwall Plus couvrent le suivi, la mise à jour et l'importation de listes, ainsi que le signalement
+          de spam. Quand l'essai se termine sans Hashwall Plus, les listes suivies restent visibles et continuent de bloquer
           avec leurs dernières données téléchargées. Ajouter, mettre à jour et importer des listes, et signaler, s'arrêtent
-          jusqu'au déblocage.
+          jusqu'à l'achat de Hashwall Plus.
         </p>
       </div>
       <div class="price-card">
         <span class="price-amount">1,99 €</span>
-        <span class="price-once">achat unique</span>
+        <span class="price-once">Hashwall Plus, achat unique</span>
         <ul>
           <li>Essai complet de 30 jours</li>
           <li>Sans abonnement</li>
