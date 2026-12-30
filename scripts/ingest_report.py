@@ -4,7 +4,7 @@ ingest_report.py: turn a 'spam-report' GitHub Issue body into a reports/ file.
 
 Reads the issue body from the ISSUE_BODY env var (set by the workflow). The body
 must be JSON: {"number": "+E164", "reporter": "<uuid>", "ts": "<iso8601>",
-"reason": "spam|phishing|telemarketing|other"}. `reason` is optional. Only the
+"reason": "telemarketing|scam|gambling|political|survey|spam"}. `reason` is optional. Only the
 fixed values in REASONS are stored; anything else is dropped, so a public issue can't put
 arbitrary text into reports/.
 
@@ -36,7 +36,11 @@ import tally  # noqa: E402
 
 SAFE = re.compile(r"[^A-Za-z0-9_.+-]")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}")
-REASONS = frozenset({"spam", "phishing", "telemarketing", "other"})
+# Current app reasons, plus "phishing" and "other", which older app versions still send.
+REASONS = frozenset({
+    "telemarketing", "scam", "gambling", "political", "survey", "spam",
+    "phishing", "other",
+})
 
 
 def sanitize(part: str) -> str:

@@ -94,7 +94,11 @@ def test_missing_timestamp_falls_back_to_today():
 def test_reason_is_optional_and_limited_to_known_values():
     with tempfile.TemporaryDirectory() as d:
         _run(json.dumps({"number": "+33123456789", "reporter": RAW_ID, "reason": "Phishing"}), d)
-        assert _stored(d)[0]["reason"] == "phishing"
+        assert _stored(d)[0]["reason"] == "phishing"  # sent by older app versions
+    for reason in ("telemarketing", "scam", "gambling", "political", "survey", "spam"):
+        with tempfile.TemporaryDirectory() as d:
+            _run(json.dumps({"number": "+33123456789", "reporter": RAW_ID, "reason": reason}), d)
+            assert _stored(d)[0]["reason"] == reason
     with tempfile.TemporaryDirectory() as d:
         _run(json.dumps({"number": "+33123456789", "reporter": RAW_ID}), d)
         assert "reason" not in _stored(d)[0]
