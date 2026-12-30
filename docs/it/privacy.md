@@ -50,7 +50,7 @@ La Issue è pubblica e collegata all'account GitHub con cui la invii. Hashwall n
 pubblica anche se l'automazione la chiude.
 
 Un'azione GitHub convalida la segnalazione e scrive in questo repository pubblico un record ridotto: il numero, un hash
-unidirezionale, il **giorno**, non l'ora, e il motivo scelto da un elenco fisso (spam, phishing, telemarketing o altro).
+unidirezionale, il **giorno**, non l'ora, e il motivo scelto da un elenco fisso (telemarketing o chiamata automatica, truffa o frode, scommesse o gioco d'azzardo, politica, sondaggio o spam generico).
 Il testo libero non viene mai memorizzato. I dati pubblici di segnalazione includono anche `report-counts.json`, quindi un
 numero può comparire pubblicamente con una o più segnalazioni di persone diverse anche prima di raggiungere la soglia di
 blocco predefinita. Per impostazione predefinita, tre segnalazioni di persone diverse aggiungono un numero alla lista di
