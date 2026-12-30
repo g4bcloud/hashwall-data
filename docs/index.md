@@ -16,10 +16,11 @@ slug: ""
       blocking decisions.
     </p>
     <div class="hero-actions">
-      <a class="button button-primary" href="#how-it-works">See how it works</a>
+      <a class="button button-primary" href="https://apps.apple.com/app/hashwall/id6843665457">Get it on the App Store &#8599;</a>
+      <a class="button button-ghost" href="#how-it-works">See how it works</a>
       <a class="button button-ghost" href="https://github.com/g4bcloud/hashwall-data">Browse the open data &#8599;</a>
     </div>
-    <p class="hero-note">In development, not on the App Store yet · planned price €1.99 once</p>
+    <p class="hero-note">Free on the App Store · optional Hashwall Plus, €1.99 once</p>
   </div>
 </section>
 
@@ -39,7 +40,7 @@ slug: ""
     </div>
     <div class="fact">
       <strong>No subscription</strong>
-      <span>Planned price: €1.99 once after a 30-day trial.</span>
+      <span>Free to download. Hashwall Plus is €1.99 once, after a 30-day trial.</span>
     </div>
   </div>
 </section>
@@ -70,14 +71,12 @@ slug: ""
 
   <section class="section section-tinted" id="how-it-works">
     <div class="section-inner">
-      <p class="section-kicker">How it will work</p>
+      <p class="section-kicker">How it works</p>
       <h2>From a spam call to a blocked number</h2>
       <p class="section-note">
-        <strong>Not open yet:</strong> the app and list pipeline are still in development. Public
-        reporting is not enabled, and the community list is empty. The steps below describe the
-        flow being built, not a service you can use today. Anyone with a GitHub account can open a
-        public issue, but the app's link asks GitHub to apply a label that only project members can
-        set. Reports from the app don't reach the tally yet.
+        <strong>Just launched:</strong> reporting is live, and the community list is still small.
+        Each report from the app opens a public GitHub issue, so you need a GitHub account to send
+        one.
         <a href="https://github.com/g4bcloud/hashwall-data#reporting">Technical details</a>.
       </p>
       <ol class="steps">
@@ -252,22 +251,23 @@ slug: ""
     <div class="section-inner pricing">
       <div>
         <p class="section-kicker">Price</p>
-        <h2>Pay once. No subscription.</h2>
+        <h2>Free to download. No subscription.</h2>
         <p>
-          At launch, Hashwall will cost <strong>€1.99 once</strong> through the App Store. Every new
-          install gets a 30-day free trial of the full app first. Blocking your own numbers and
-          ranges stays free, with or without the purchase.
+          Hashwall is <a href="https://apps.apple.com/app/hashwall/id6843665457">free on the App Store</a>. Every new install gets a 30-day
+          free trial of the full app. After that, <strong>Hashwall Plus</strong> is an optional
+          <strong>€1.99</strong> one-time purchase. Blocking your own numbers and ranges stays free,
+          with or without it.
         </p>
         <p>
-          The trial and unlock cover following, updating and importing lists, and reporting spam.
-          When the trial ends without an unlock, lists you follow stay visible and keep blocking
+          The trial and Hashwall Plus cover following, updating and importing lists, and reporting spam.
+          When the trial ends without Hashwall Plus, lists you follow stay visible and keep blocking
           with their last downloaded data. Adding, updating and importing lists, and reporting,
-          stop until you unlock.
+          stop until you get Hashwall Plus.
         </p>
       </div>
       <div class="price-card">
         <span class="price-amount">€1.99</span>
-        <span class="price-once">one-time purchase</span>
+        <span class="price-once">Hashwall Plus, one-time purchase</span>
         <ul>
           <li>30-day full trial</li>
           <li>No subscription</li>

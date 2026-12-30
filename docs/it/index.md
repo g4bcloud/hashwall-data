@@ -17,10 +17,11 @@ slug: ""
       blocco viene deciso di nascosto.
     </p>
     <div class="hero-actions">
-      <a class="button button-primary" href="#how-it-works">Scopri come funziona</a>
+      <a class="button button-primary" href="https://apps.apple.com/app/hashwall/id6843665457">Scarica dall'App Store &#8599;</a>
+      <a class="button button-ghost" href="#how-it-works">Scopri come funziona</a>
       <a class="button button-ghost" href="https://github.com/g4bcloud/hashwall-data">Esplora i dati aperti &#8599;</a>
     </div>
-    <p class="hero-note">In sviluppo, non ancora sull'App Store · prezzo previsto 1,99 € una tantum</p>
+    <p class="hero-note">Gratis sull'App Store · Hashwall Plus facoltativo, 1,99 € una tantum</p>
   </div>
 </section>
 
@@ -40,7 +41,7 @@ slug: ""
     </div>
     <div class="fact">
       <strong>Nessun abbonamento</strong>
-      <span>Prezzo previsto: 1,99 € una tantum, dopo una prova gratuita di 30 giorni.</span>
+      <span>Download gratuito. Hashwall Plus costa 1,99 € una tantum, dopo una prova di 30 giorni.</span>
     </div>
   </div>
 </section>
@@ -71,14 +72,11 @@ slug: ""
 
   <section class="section section-tinted" id="how-it-works">
     <div class="section-inner">
-      <p class="section-kicker">Come funzionerà</p>
+      <p class="section-kicker">Come funziona</p>
       <h2>Da una chiamata spam a un numero bloccato</h2>
       <p class="section-note">
-        <strong>Non ancora aperto:</strong> l'app e la pipeline delle liste sono ancora in sviluppo. La segnalazione
-        pubblica non è attiva e la lista comunitaria è vuota. I passaggi qui sotto descrivono il flusso in costruzione,
-        non un servizio utilizzabile oggi. Chiunque abbia un account GitHub può aprire una segnalazione pubblica, ma
-        il link dell'app chiede a GitHub di applicare un'etichetta che solo i membri del progetto possono impostare.
-        Le segnalazioni dall'app non alimentano ancora il conteggio.
+        <strong>Appena lanciato:</strong> la segnalazione funziona e la lista comunitaria è ancora piccola. Ogni
+        segnalazione dall'app apre una issue pubblica su GitHub, quindi serve un account GitHub per inviarla.
         <a href="https://github.com/g4bcloud/hashwall-data#reporting">Dettagli tecnici</a>.
       </p>
       <ol class="steps">
@@ -244,21 +242,21 @@ slug: ""
     <div class="section-inner pricing">
       <div>
         <p class="section-kicker">Prezzo</p>
-        <h2>Paghi una volta. Nessun abbonamento.</h2>
+        <h2>Download gratuito. Nessun abbonamento.</h2>
         <p>
-          Al lancio, Hashwall costerà <strong>1,99 € una tantum</strong> tramite l'App Store. Ogni nuova installazione
-          riceve prima una prova gratuita di 30 giorni dell'app completa. Bloccare i tuoi numeri e intervalli resta
-          gratuito, con o senza acquisto.
+          Hashwall è <a href="https://apps.apple.com/app/hashwall/id6843665457">gratis sull'App Store</a>. Ogni nuova installazione riceve una prova gratuita
+          di 30 giorni dell'app completa. Dopo, <strong>Hashwall Plus</strong> è un acquisto una tantum facoltativo da
+          <strong>1,99 €</strong>. Bloccare i tuoi numeri e intervalli resta gratuito, con o senza acquisto.
         </p>
         <p>
-          La prova e lo sblocco coprono seguire, aggiornare e importare liste, oltre a segnalare spam. Quando la prova
-          finisce senza sblocco, le liste seguite restano visibili e continuano a bloccare con gli ultimi dati scaricati.
-          Aggiungere, aggiornare e importare liste, e segnalare, si fermano fino allo sblocco.
+          La prova e Hashwall Plus coprono seguire, aggiornare e importare liste, oltre a segnalare spam. Quando la prova
+          finisce senza Hashwall Plus, le liste seguite restano visibili e continuano a bloccare con gli ultimi dati scaricati.
+          Aggiungere, aggiornare e importare liste, e segnalare, si fermano fino all'acquisto di Hashwall Plus.
         </p>
       </div>
       <div class="price-card">
         <span class="price-amount">1,99 €</span>
-        <span class="price-once">acquisto una tantum</span>
+        <span class="price-once">Hashwall Plus, acquisto una tantum</span>
         <ul>
           <li>Prova completa di 30 giorni</li>
           <li>Nessun abbonamento</li>
