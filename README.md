@@ -49,6 +49,17 @@ user's own Allow list always overrides them.
 To suggest a list for the in-app catalog, open an issue or a pull request that edits
 `data/catalog.json`. Describe any risk of blocking legitimate callers in the `caution` field.
 
+## US FCC list
+
+`data/lists/us-fcc-unwanted-calls.txt` is built from the FCC's
+[Consumer Complaints Data - Unwanted Calls](https://opendata.fcc.gov/Consumer/Consumer-Complaints-Data-Unwanted-Calls/vakf-fz8e/about_data).
+It contains US numbers with at least 3 complaint records in a rolling 12-month window, and the
+workflow rebuilds it weekly. Numbers drop off when they no longer meet that threshold.
+
+The FCC does not verify these complaints, and caller ID can be spoofed. The threshold reduces
+false positives but cannot remove them. The repository allowlist is applied before publishing.
+The FCC data is [Public Domain U.S. Government](https://www.usa.gov/government-works).
+
 ## Reporting
 
 The app opens a pre-filled GitHub Issue (labelled `spam-report`) instead of holding a GitHub

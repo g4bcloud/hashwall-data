@@ -1,0 +1,64 @@
+name: Update US FCC list
+
+# Rebuilds data/lists/us-fcc-unwanted-calls.txt from the FCC's public Unwanted
+# Calls complaint data. Runs weekly, when the importer changes, and on demand.
+on:
+  schedule:
+    - cron: "43 4 * * 1"   # Mondays at 04:43 UTC
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_us_fcc.py"
+      - "scripts/test_us_fcc.py"
+      - ".github/workflows/us-fcc.yml"
+      - "data/allowlist.json"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-fcc-list
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: |
+          python3 scripts/test_us_fcc.py
+          python3 scripts/test_tally.py
+          python3 scripts/test_ingest.py
+
+      - name: Build US list
+        run: python3 scripts/update_us_fcc.py --root .
+
+      - name: Commit updated list and catalog count
+        run: |
+          if git diff --quiet -- data/lists/us-fcc-unwanted-calls.txt data/catalog.json; then
+            echo "No change to the US list."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/lists/us-fcc-unwanted-calls.txt data/catalog.json
+          git commit -m "chore(data): update US FCC list [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git push --quiet origin HEAD:main; then
+              echo "Pushed on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push rejected (main moved). Rebasing and retrying."
+            git pull --rebase --quiet origin main
+            sleep $((attempt * 3))
+          done
+          echo "Could not push after 5 attempts." >&2
+          exit 1
